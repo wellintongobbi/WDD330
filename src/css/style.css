@@ -99,7 +99,8 @@ p {
   color: var(--tertiary-color);
 }
 
-button {
+button,
+.button {
   padding: 0.5em 2em;
   background-color: var(--secondary-color);
   color: white;
@@ -108,6 +109,9 @@ button {
   border: 0;
   font-size: var(--large-font);
   cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  width: fit-content;
 }
 
 .divider {
@@ -240,6 +244,17 @@ button {
   grid-column: 3;
 }
 
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.cart-footer .button {
+  margin: 0;
+}
+
 @media screen and (min-width: 500px) {
   body {
     max-width: 1080px;
@@ -329,4 +344,51 @@ footer {
 .qty-value {
   min-width: 1.2rem;
   text-align: center;
+}
+
+/* Checkout Form */
+.checkout-form {
+  padding: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.checkout-form fieldset {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--light-grey);
+}
+
+.checkout-form legend {
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+.checkout-form label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: var(--small-font);
+}
+
+.checkout-form input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+
+.checkout-summary ul {
+  list-style: none;
+  padding: 0;
+}
+
+.checkout-summary li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.checkout-summary p {
+  padding: 0.25rem 0;
 }
