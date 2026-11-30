@@ -61,10 +61,10 @@
           <legend>Shipping</legend>
           <div class="checkout__name">
             <label for="fname">First Name</label>
-            <input type="text" id="fname" name="fname" required />
+            <input type="text" id="fname" name="fname" required minlength="2" />
 
             <label for="lname">Last Name</label>
-            <input type="text" id="lname" name="lname" required />
+            <input type="text" id="lname" name="lname" required minlength="2" />
           </div>
 
           <div class="checkout__address">
@@ -75,10 +75,12 @@
             <input type="text" id="city" name="city" required />
 
             <label for="state">State</label>
-            <input type="text" id="state" name="state" required />
+            <input type="text" id="state" name="state" placeholder="ID" pattern="[A-Za-z]{2}" maxlength="2"
+              title="Two-letter state code (e.g., ID)" required />
 
             <label for="zip">Zip Code</label>
-            <input type="text" id="zip" name="zip" required />
+            <input type="text" id="zip" name="zip" placeholder="83440" pattern="\d{5}(-\d{4})?"
+              title="5-digit zip code (e.g., 83440)" required />
           </div>
         </fieldset>
 
@@ -86,13 +88,16 @@
           <legend>Payment</legend>
           <div class="checkout__payment">
             <label for="cardNumber">Credit Card Number</label>
-            <input type="text" id="cardNumber" name="cardNumber" required />
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234123412341234" pattern="\d{16}"
+              maxlength="16" title="16-digit credit card number" required />
 
             <label for="expiration">Expiration Date</label>
-            <input type="text" id="expiration" name="expiration" required />
+            <input type="text" id="expiration" name="expiration" placeholder="08/28" pattern="(0[1-9]|1[0-2])\/\d{2}"
+              title="Expiration date in MM/YY format (e.g., 08/28)" required />
 
             <label for="code">Security Code</label>
-            <input type="text" id="code" name="code" required />
+            <input type="text" id="code" name="code" placeholder="123" pattern="\d{3}" maxlength="3"
+              title="3-digit security code" required />
           </div>
         </fieldset>
 

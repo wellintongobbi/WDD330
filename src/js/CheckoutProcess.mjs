@@ -1,4 +1,4 @@
-import { getLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, alertMessage } from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs";
 
 const services = new ExternalServices();
@@ -97,8 +97,16 @@ export default class CheckoutProcess {
         try {
             const res = await services.checkout(json);
             console.log("Order response:", res);
-            return res;
+            setLocalStorage("so-cart", []);
+            location.assign("/checkout/success.html");
         } catch (err) {
+            // Remove alertas anteriores antes de mostrar os novos
+            const existingAlerts = document.querySelectorAll(".alert");
+            existingAlerts.forEach((alert) => alert.remove());
+
+            for (let message in err.message) {
+                alertMessage(err.message[message]);
+            }
             console.error("Checkout error:", err);
         }
     }
