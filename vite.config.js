@@ -11,8 +11,10 @@ export default defineConfig({
         main: resolve(__dirname, "src/index.html"),
         cart: resolve(__dirname, "src/cart/index.html"),
         checkout: resolve(__dirname, "src/checkout/index.html"),
+        checkoutSuccess: resolve(__dirname, "src/checkout_success/index.html"),
         product: resolve(__dirname, "src/product_pages/index.html"),
         prodlist: resolve(__dirname, "src/product_listing/index.html"),
+
       },
     },
   },
